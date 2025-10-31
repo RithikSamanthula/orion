@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+}
+body {
+  background-color: transparent;
+  color: #f5f5f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global smooth scrolling and small scroll padding */
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  scroll-padding-top: 12px;
+  scroll-padding-bottom: 12px;
+}
+
+/* Overlay scale animations */
+@keyframes overlayScaleIn {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes overlayScaleOut {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+
+.overlay-show {
+  transform-origin: top center;
+  animation: overlayScaleIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.overlay-hide {
+  transform-origin: top center;
+  animation: overlayScaleOut 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@keyframes splashFadeIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  60% { opacity: 1; transform: translateY(0) scale(1.0); }
+  100% { opacity: 1; transform: translateY(0) scale(1.0); }
+}
+
+@keyframes splashPulse {
+  0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35); }
+  70% { box-shadow: 0 0 0 14px rgba(59, 130, 246, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+.splash-enter {
+  animation: splashFadeIn 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-pulse {
+  animation: splashPulse 1400ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@keyframes barEnter {
+  0% { opacity: 0; transform: translateY(8px) scale(0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bar-enter {
+  animation: barEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.settings-panel {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;
+}
+
+.settings-panel.open {
+  max-height: 260px;
+  opacity: 1;
+}
